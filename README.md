@@ -190,13 +190,15 @@ npx openapi-typescript ../backend/openapi.json -o src/lib/api-types.ts
 
 ## Deploying
 
-- **Database**: Neon PostgreSQL (use the pooled connection string). Run `alembic upgrade head` and
-  `python -m app.seed` once per environment.
-- **Backend**: any Python host (Render, Railway, a VM). Start command:
-  `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `ENVIRONMENT=production`, `CORS_ORIGINS` and
-  `FRONTEND_URL` to the site's URL, and `PUBLIC_BASE_URL` to the API's URL.
-- **Frontend**: Vercel (root directory `frontend`). Set the variables from the table above with the
-  production URLs, and leave `NEXT_PUBLIC_ENABLE_DEV_LOGIN` unset.
+Step-by-step instructions are in [DEPLOYMENT.md](DEPLOYMENT.md): Neon (database), Render (API, root
+directory `backend`) and Vercel (website, root directory `frontend`), followed by Google sign-in, Razorpay,
+Google Maps and Cloudinary.
+
+The API's production start command, which also applies database migrations:
+
+```
+alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+```
 
 ---
 
@@ -217,5 +219,6 @@ frontend/
   src/components/shop|checkout|account|repairs|admin|support|ui|layout/
   src/lib/                    API client + generated types, stores (cart, lists, showroom, quality), site data
 ```
-#   s l v  
+#   s l v 
+ 
  

@@ -1,0 +1,15 @@
+# Secrets — never commit real environment files (the .env.example files are kept)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output (the backend and frontend folders have their own rules too)
+node_modules/
+.venv/
+__pycache__/
+.next/
+
+# Local tooling and OS files
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
